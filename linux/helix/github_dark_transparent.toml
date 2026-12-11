@@ -1,0 +1,5 @@
+inherits = 'github_dark_dimmed'
+"ui.cursor" = { bg = "#cc0055" }
+"ui.background" = {}
+"diagnostic.hint" = { underline = { color = "fg.muted", style = "curl" } }
+hint = "fg.muted"

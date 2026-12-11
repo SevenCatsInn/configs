@@ -1,0 +1,246 @@
+# ---------------------- SWAYFX ONLY
+blur enable
+corner_radius 15
+default_dim_inactive 0.2
+# ---------------------- Vanilla sway below
+
+# Default config for sway
+# Copy this to ~/.config/sway/config and edit it to your liking.
+# Read `man 5 sway` for a complete reference.
+
+### Variables
+# Logo key. Use Mod1 for Alt.
+set $mod Mod1
+
+# Font
+font pango:JetBrainsMono Nerd Font 12
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Terminal (the -1 makes startup of kitty instances after the first much faster)
+set $term kitty -1 
+# Your preferred application launcher, with the source folder for binaries
+set $menu XDG_DATA_DIRS=/usr/local/share:/usr/share:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:$HOME/.local/share fuzzel
+
+include /etc/sway/config-vars.d/*
+
+# Wallpaper
+output * bg /home/francesco/Pictures/Wallpapers/purple_abstract.jpg fill
+
+# Example configuration
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+# Monitor scaling
+output HDMI-A-1 scale 1.1
+output HDMI-A-1 position 0,0
+output eDP-1 scale 1.15
+output eDP-1 position 329,1309
+
+### Idle configuration
+# Example configuration:
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+# Example configuration
+#   input "2:14:SynPS/2_Synaptics_TouchPad" {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+# Read `man 5 sway-input` for more information about this section.
+
+# Disable natural scrolling for mice (use traditional scroll direction)
+input type:pointer {
+    natural_scroll disabled
+}
+
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+    dwt enabled
+}
+
+# Window aesthetics
+default_border pixel 0
+gaps inner 2
+gaps outer 2
+# The first two are the title bg when stacked and its border
+# third is the text, last two are the actual borders
+client.focused #000000 #000000 #ffffff #cc0055 #cc0055
+
+# Opacity rules (0.0 = transparent, 1.0 = opaque)
+# Focused windows: 100% opaque, Unfocused windows: 90% opaque
+for_window [app_id=".*"] opacity 1.0
+for_window [class=".*"] opacity 1.0
+
+# Make matplotlib windows floating
+for_window [title="Figure.*"] floating enable
+
+### Key bindings
+# Basics
+    # Start a terminal
+    bindsym $mod+Return exec $term
+
+    # Kill focused window
+    bindsym $mod+Shift+q kill
+    bindsym Mod4+Shift+q kill
+
+    # Start your launcher
+    bindsym $mod+d exec $menu
+    bindsym Mod4+Space exec $menu
+
+    # Binds for known windows (mimic windows with super)
+    bindsym $mod+n exec firefox --new-window
+    bindsym Mod4+f exec nautilus ~
+    bindsym Mod4+1 exec nautilus ~
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+r reload
+
+    # Exit sway (logs you out of your Wayland session) (swaymsg exit)
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit sway?' -B 'Yes' 'swaymsg exit'
+
+# === Movements:
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+
+    # Alt-Tab style window switching (through recent windows)
+    bindsym Mod1+Tab focus next
+    bindsym Mod1+Shift+Tab focus prev
+
+    # Move the focused window with Shift+hjkl
+    # Using 50px for faster floating window movement (ignored for tiled windows)
+    bindsym $mod+Shift+h move left 50px
+    bindsym $mod+Shift+j move down 50px
+    bindsym $mod+Shift+k move up 50px
+    bindsym $mod+Shift+l move right 50px
+# Workspaces
+    # Pin workspace 0 (bound to $mod+0, i.e. number 10) to the internal monitor
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+    # Move focused container to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1; workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2; workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3; workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4; workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5; workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6; workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7; workspace number 7
+    bindsym $mod+Shift+8 move container to workspace number 8; workspace number 8
+    bindsym $mod+Shift+9 move container to workspace number 9; workspace number 9
+    bindsym $mod+Shift+0 move container to workspace number 10; workspace number 10
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
+# Layout stuff
+    # Toggle split direction (horizontal/vertical)
+    bindsym $mod+v split toggle
+
+    # Switch the current container between different layout styles
+    # bindsym $mod+s layout stacking
+    # bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+t floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+space focus mode_toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+    
+ 
+# Scratchpad
+    # Sway has a "scratchpad", which is a bag of holding for windows.
+    # You can send windows there and get them back later.
+
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Shift+backslash move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    # If there are multiple scratchpad windows, this command cycles through them.
+    bindsym $mod+backslash scratchpad show
+
+    # Resize windows directly
+    bindsym $mod+u resize shrink width 40px
+    bindsym $mod+p resize grow width 40px
+    bindsym $mod+i resize shrink height 40px
+    bindsym $mod+o resize grow height 40px
+
+# Resize Mode:
+# bindsym $mod+r mode "resize"
+# mode "resize" {
+#     bindsym $left resize shrink width 10px
+#     bindsym $down resize grow height 10px
+#     bindsym $up resize shrink height 10px
+#     bindsym $right resize grow width 10px
+
+#     # Ditto, with arrow keys
+#     bindsym Left resize shrink width 10px
+#     bindsym Down resize grow height 10px
+#     bindsym Up resize shrink height 10px
+#     bindsym Right resize grow width 10px
+
+#     # Return to default mode
+#     bindsym Return mode "default"
+#     bindsym Escape mode "default"
+# }
+
+# Utilities
+    # Special keys to adjust volume via PipeWire (wpctl)
+    bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+    bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+    # Special key to take a screenshot with grim
+    # Select a region, then crop/annotate in Swappy
+	bindsym Print exec grim -g "$(slurp)" - | swappy -f -
+
+    # Full screen, then crop in Swappy
+	bindsym Shift+Print exec grim - | swappy -f -
+
+# Status Bar:
+# Read `man 5 sway-bar` for more information about this section.
+bar {
+    swaybar_command waybar
+}
+# Toggle waybar
+bindsym $mod+Shift+f exec killall -SIGUSR1 waybar
+
+include /etc/sway/config.d/*
