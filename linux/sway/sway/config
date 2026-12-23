@@ -26,17 +26,25 @@ set $menu XDG_DATA_DIRS=/usr/local/share:/usr/share:/var/lib/flatpak/exports/sha
 
 include /etc/sway/config-vars.d/*
 
+# Give systemd/D-Bus services (e.g. the desktop portal) the Sway session environment.
+# Without this the portal hangs and waybar exits on startup.
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+
+# Sway doesn't activate graphical-session.target, so start Sunshine explicitly.
+exec systemctl --user start app-dev.lizardbyte.app.Sunshine.service
+
 # Wallpaper
-output * bg /home/francesco/Pictures/Wallpapers/purple_abstract.jpg fill
+output * bg /usr/share/backgrounds/gnome/sheet-d.jxl fill
 
 # Example configuration
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
-# Monitor scaling
-output HDMI-A-1 scale 1.1
-output HDMI-A-1 position 0,0
-output eDP-1 scale 1.15
-output eDP-1 position 329,1309
+# Monitor: LG UltraWide 25" on DisplayPort
+output DP-1 {
+    mode 2560x1080@60Hz
+    scale 1
+    position 0,0
+}
 
 ### Idle configuration
 # Example configuration:
@@ -115,7 +123,15 @@ for_window [title="Figure.*"] floating enable
     bindsym $mod+Shift+r reload
 
     # Exit sway (logs you out of your Wayland session) (swaymsg exit)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit sway?' -B 'Yes' 'swaymsg exit'
+    # Press $mod+Shift+e, then Enter or y to confirm, Escape or n to cancel
+    set $exit_mode "Exit sway? (Enter/y = yes, Esc/n = no)"
+    mode $exit_mode {
+        bindsym Return exit
+        bindsym y exit
+        bindsym Escape mode "default"
+        bindsym n mode "default"
+    }
+    bindsym $mod+Shift+e mode $exit_mode
 
 # === Movements:
     # Move your focus around

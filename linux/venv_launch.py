@@ -19,4 +19,7 @@ def handle_result(args, answer, target_window_id, boss):
     venv = window.user_vars.get('venv')
     if venv:
         cmd.append(f'--env=KITTY_VENV={venv}')
+    if args[2:] == ['claude']:
+        # Stay in a shell after Claude exits.
+        cmd += ['zsh', '-ic', '$HOME/.local/bin/claude; exec zsh']
     boss.call_remote_control(window, tuple(cmd))

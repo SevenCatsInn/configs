@@ -8,15 +8,13 @@ source $ZSH/custom/plugins/nerd-ls.zsh
 
 export VIRTUAL_ENV_DISABLE_PROMPT=0
 
-. "$HOME/.local/bin/env"
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 export EDITOR=nvim
 export VISUAL=nvim
 
-# opencode
-export PATH=/home/francesco/.opencode/bin:$PATH
 # claude (local)
-export PATH=/home/francesco/.claude/local:$PATH
+export PATH="$HOME/.local/bin:$PATH"
 
 # kitty: carry the Python venv into new windows (see ~/.config/kitty/venv_launch.py)
 if [[ -n $KITTY_WINDOW_ID ]]; then
