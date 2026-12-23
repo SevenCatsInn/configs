@@ -154,6 +154,12 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Tresitter does not support TODOs natively
 require("todo-comments").setup({ 
 	signs = false,
+	keywords = {
+		DONE = { icon = " ", color = "done" },
+	},
+	colors = {
+		done = { "DiagnosticOk", "#00FF00" }, -- green DONE: 
+	},
 	highlight = {
 		multiline = false,
 		after = "",
